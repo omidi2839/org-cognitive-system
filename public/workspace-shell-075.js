@@ -99,6 +99,7 @@ const workspaces = {
 };
 
 const activeCapabilities = new Set([
+  'بودجه',
   'اسناد بالادستی','اسناد عمومی','تحلیل اسناد','دانش کلان','منابع و شواهد',
   'اولویت توجه','دستورکار مدیریت','آمادگی تصمیم',
   'جلسات پیش‌رو','دستور جلسه','آمادگی جلسه',
@@ -221,6 +222,10 @@ function render(key){
 }
 
 function openCapability(ws,name,live){
+  if(ws==='planning' && name==='بودجه'){
+    import('./budget.js?v=1').then(m=>{if(ctx.querySelector('[data-capability="بودجه"]'))m.openBudget(ctx,()=>render('planning'))}).catch(()=>alert('بارگذاری بودجه انجام نشد.'));
+    return;
+  }
   if(name==='تحلیل اسناد'){document.getElementById('home')?.classList.add('active');return;}
   if(name==='دانش کلان'||name==='منابع و شواهد'){document.getElementById('knowledge')?.classList.add('active');return;}
 

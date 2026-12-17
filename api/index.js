@@ -1,3 +1,4 @@
+import { budgetApi } from '../src/application/budget.js';
 import { createRepository, repositoryMode } from '../src/infrastructure/repositoryFactory.js';
 import { MockAIGateway } from '../src/ai/mockGateway.js';
 import { KnowledgeCognitiveService } from '../src/application/knowledgeService0764.js';
@@ -134,6 +135,7 @@ async function handleMeetingsInUnifiedApi(req,res){
 export default async function handler(req,res){
   const requestUrl=new URL(req.url,'https://local');
   const path=requestUrl.pathname;
+  if(path==='/api/v1/budget')return budgetApi(req,res,send);
   if(path==='/api/v1/meetings')return handleMeetingsInUnifiedApi(req,res);
   if(path==='/api/v1/meeting-agendas')return handleMeetingAgendaApi(req,res);
   if(path==='/api/v1/meeting-preparation')return handleMeetingPreparationApi(req,res);
@@ -233,3 +235,4 @@ export default async function handler(req,res){
     });
   }
 }
+
